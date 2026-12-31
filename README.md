@@ -27,6 +27,10 @@ Vue 3 + Pinia + Tailwind CSS + Chart.js (frontend) e Node.js + Express + MySQL (
 
 Crie sua conta em `/cadastro` e entre no painel. O Vite redireciona `/api` para a porta 3333.
 
+## Demonstração sem servidor
+
+`npm run build:demo`, em `frontend/`, gera uma versão que roda só no navegador: `src/demo/api.js` simula a API com os dados de exemplo e salva as alterações no `localStorage`.
+
 ## Estrutura
 
 - `backend/src/routes/crud.js` gera as rotas de clientes e funcionários (busca + filtro + CRUD).

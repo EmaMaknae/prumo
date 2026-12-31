@@ -23,7 +23,8 @@ export const useAuthStore = defineStore('auth', {
     sair() {
       localStorage.removeItem('token');
       this.user = null;
-      location.href = '/login';
+      if (import.meta.env.MODE === 'demo') location.reload();
+      else location.href = '/login';
     },
   },
 });

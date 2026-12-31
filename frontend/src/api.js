@@ -1,6 +1,8 @@
+import { reqDemo } from './demo/api';
+
 const BASE = import.meta.env.VITE_API_URL || '/api';
 
-async function req(method, path, body) {
+async function reqHttp(method, path, body) {
   const token = localStorage.getItem('token');
   const res = await fetch(BASE + path, {
     method,
@@ -15,6 +17,8 @@ async function req(method, path, body) {
   if (!res.ok) throw new Error(data?.erro || 'Não foi possível concluir a ação. Tente novamente.');
   return data;
 }
+
+const req = import.meta.env.MODE === 'demo' ? reqDemo : reqHttp;
 
 export const api = {
   get: (p) => req('GET', p),

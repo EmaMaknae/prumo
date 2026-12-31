@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router';
+import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router';
 
 const routes = [
   { path: '/login', component: () => import('./views/Login.vue'), meta: { publica: true } },
@@ -16,7 +16,9 @@ const routes = [
   { path: '/:rest(.*)*', redirect: '/' },
 ];
 
-const router = createRouter({ history: createWebHistory(), routes });
+// Na demonstração, a navegação fica em memória para funcionar dentro de outra página
+const history = import.meta.env.MODE === 'demo' ? createMemoryHistory() : createWebHistory();
+const router = createRouter({ history, routes });
 
 router.beforeEach((to) => {
   const logado = !!localStorage.getItem('token');
